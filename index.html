@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>தமிழ் கேள்வி விளையாட்டு 🎯</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-animation">
+  <div class="bubble-container"></div>
+</div>
+<div class="star-bg"></div>
+
+<!-- Nav Buttons -->
+<div class="nav-btn-left">
+  <button class="nav-btn" id="btnBack" style="display:none;">⬅️ பின்செல்</button>
+</div>
+<div class="nav-btns">
+  <button class="nav-btn" id="btnLeaderboard">🏆 சாதனை</button>
+  <button class="nav-btn" id="btnSound">🔊 ஒலி</button>
+</div>
+
+<!-- Leaderboard Modal -->
+<div class="leaderboard-modal" id="leaderboardModal">
+  <div class="lb-card">
+    <div class="lb-title">🏆 சாதனைப் பட்டியல்</div>
+    <div id="lbList"></div>
+    <button class="btn-close-lb" id="btnCloseLeaderboard">மூடு ✕</button>
+  </div>
+</div>
+
+<!-- Feedback Message -->
+<div class="feedback-msg" id="feedbackMsg"></div>
+
+<!-- Main App -->
+<div id="app">
+
+  <!-- ===== WELCOME SCREEN ===== -->
+  <div class="screen" id="welcomeScreen">
+    <div class="welcome-container">
+      <div class="logo-area">
+        <span class="logo-emoji">📚</span>
+        <h1 class="site-title">தமிழ் கேள்வி விளையாட்டு</h1>
+        <p class="site-subtitle">கற்றுக்கொண்டு சாதிப்போம்! 🌟</p>
+      </div>
+      <div class="form-card">
+        <div class="form-title">உங்கள் விவரங்களை உள்ளிடுங்கள் 📝</div>
+        <div class="input-group">
+          <label for="playerName">👤 உங்கள் பெயர்</label>
+          <input type="text" id="playerName" placeholder="உங்கள் பெயரை தமிழில் எழுதுங்கள்" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="playerDob">🎂 பிறந்த தேதி</label>
+          <input type="date" id="playerDob">
+        </div>
+        <div class="returning-player-banner" id="returningPlayerBanner" style="display:none;"></div>
+        <button class="btn-start" id="btnStart">விளையாட்டு தொடங்கு! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STAGE SELECT SCREEN ===== -->
+  <div class="screen" id="stageSelectScreen">
+    <div class="stage-screen">
+      <div class="screen-header">
+        <div class="player-greeting" id="playerGreeting"></div>
+        <h2 class="screen-title">நிலையை தேர்ந்தெடு! 🎮</h2>
+        <button class="btn-download-stage" id="btnDownloadStage" onclick="downloadPlayerData()" title="தரவு பதிவிறக்கம்">📥 தரவு பதிவிறக்கம்</button>
+      </div>
+      <div class="stages-grid" id="stagesGrid"></div>
+      <div class="progress-overview">
+        <div class="progress-label">மொத்த முன்னேற்றம்</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-percent" id="progressPercent">0% முடிந்தது</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <div class="screen" id="quizScreen">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-stage-info">
+          <span class="quiz-stage-badge" id="quizStageBadge">நிலை 1</span>
+          <span class="quiz-question-count" id="questionCount">கேள்வி 1/20</span>
+        </div>
+        <div class="stars-row" id="starsRow"></div>
+      </div>
+
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="questionProgress" style="width:5%"></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="question-number" id="questionNumber">கேள்வி 1</div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== STAGE COMPLETE SCREEN ===== -->
+  <div class="screen" id="stageCompleteScreen">
+    <div class="stage-complete">
+      <span class="complete-emoji" id="completeEmoji">🏆</span>
+      <h2 class="complete-title" id="completeTitle">அருமை!</h2>
+      <p class="complete-subtitle" id="completeSubtitle">நிலை முடிந்தது!</p>
+      <div class="score-display" id="scoreDisplay"></div>
+      <div class="earned-stars" id="earnedStars"></div>
+      <div>
+        <button class="btn-next" id="btnNextStage">அடுத்த நிலை ➡️</button>
+        <button class="btn-restart" id="btnRetryStage">மீண்டும் முயற்சி 🔄</button>
+        <button class="btn-home" id="btnHomeStage">🏠 முகப்பு</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FINAL RESULT SCREEN ===== -->
+  <div class="screen" id="finalScreen">
+    <div class="final-result">
+      <div class="trophy-container">
+        <span class="trophy-emoji">🏆</span>
+      </div>
+      <h1 class="final-title">வாழ்த்துகள்!</h1>
+      <p class="final-name" id="finalPlayerName"></p>
+      <p style="color:rgba(255,255,255,0.6);margin-bottom:20px">அனைத்து நிலைகளையும் வெற்றிகரமாக முடித்தீர்கள்! 🎉</p>
+      
+      <div class="final-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="finalTotalStars">0</div>
+          <div class="stat-label">⭐ மொத்த நட்சத்திரங்கள்</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="finalTotalScore">0</div>
+          <div class="stat-label">✅ சரியான விடைகள்</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="finalPercent">0%</div>
+          <div class="stat-label">📊 சதவிகிதம்</div>
+        </div>
+      </div>
+
+      <div class="stage-summary">
+        <div class="summary-title">📋 நிலை வாரியான முடிவுகள்</div>
+        <div id="stageSummaryRows"></div>
+      </div>
+
+      <div>
+        <button class="btn-restart" id="btnPlayAgain">🔄 மீண்டும் விளையாடு</button>
+        <button class="btn-home" id="btnFinalHome">🏠 முகப்பு</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<script src="js/app.js"></script>
+</body>
+</html>
